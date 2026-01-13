@@ -1,0 +1,154 @@
+<!DOCTYPE <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Yusuf Hafizh (favboys)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink-bg: #fce4ec; --pink-main: #ec407a; }
+        body { margin: 0; font-family: 'Quicksand', sans-serif; background-color: var(--pink-bg); color: #444; text-align: center; }
+        #login-page { height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column; }
+        .login-card { background: white; padding: 40px 30px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 350px; }
+        input { width: 90%; padding: 12px; border: 2px solid #f8bbd0; border-radius: 15px; margin: 20px 0; text-align: center; font-size: 16px; outline: none; }
+        #main-content { display: none; padding: 20px; animation: fadeIn 2s; }
+        .card { background: white; border-radius: 20px; padding: 25px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .counter-grid { display: flex; justify-content: center; gap: 8px; margin-top: 15px; }
+        .time-box { background: var(--pink-main); color: white; padding: 8px; border-radius: 10px; min-width: 60px; font-size: 11px; }
+        .time-box span { display: block; font-size: 18px; font-weight: bold; }
+        
+        /* Game Style */
+        #meter-fill { height: 20px; width: 0%; background: linear-gradient(to right, #ff80ab, #ec407a); border-radius: 10px; transition: 1s; }
+        .meter-container { background: #eee; border-radius: 10px; overflow: hidden; margin: 15px 0; }
+
+        button { background: var(--pink-main); color: white; border: none; padding: 12px 25px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong" src="monokrom.mp3" loop></audio>
+
+    <div id="login-page">
+        <div class="login-card">
+            <div style="font-size: 50px;">🔒</div>
+            <h2>Special Surprise</h2>
+            <p>Apa zodiac kamu?</p>
+            <input type="text" id="zodiacInput" placeholder="Jawabannya...">
+            <button onclick="checkZodiac()">Unlock My Gift</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header style="margin: 40px 0;">
+            <p>To My Favorite Person</p>
+            <h1 style="color: var(--pink-main); margin: 0;">Muhammad Yusuf Hafizh</h1>
+            <p style="font-style: italic; color: #888;">(A.K.A favboys)</p>
+        </header>
+
+        <div class="card">
+            <img id="cake" src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" width="100">
+            <h3>Make a Wish!</h3>
+            <button onclick="blow()">✨ Blow the Candle ✨</button>
+        </div>
+
+        <div class="card">
+            <h3>Love Meter Game ❤️</h3>
+            <p style="font-size: 14px;">Klik untuk cek seberapa sayang aku ke kamu hari ini:</p>
+            <div class="meter-container">
+                <div id="meter-fill"></div>
+            </div>
+            <p id="meter-text" style="font-weight: bold; color: var(--pink-main); font-size: 18px;">0%</p>
+            <button onclick="startMeter()" id="gameBtn">Cek Sekarang!</button>
+        </div>
+
+        <div class="card">
+            <h3>Why I Love You ✨</h3>
+            <p id="loveReason" style="font-style: italic; min-height: 40px; color: #ec407a; font-weight: bold;">
+                "Klik tombol di bawah..."
+            </p>
+            <button onclick="generateReason()" style="font-size: 12px; padding: 8px 15px;">Tap for Love ❤️</button>
+        </div>
+
+        <div class="card">
+            <h3>Time Together</h3>
+            <div class="counter-grid">
+                <div class="time-box"><span id="days">0</span> Hari</div>
+                <div class="time-box"><span id="hours">0</span> Jam</div>
+                <div class="time-box"><span id="mins">0</span> Menit</div>
+                <div class="time-box"><span id="secs">0</span> Detik</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <button onclick="showLetter()">❤️ A Message for You</button>
+        </div>
+
+        <p style="padding-bottom: 50px; font-size: 11px; color: #999;">Happy Birthday Yusuf! Stay happy ya.</p>
+    </div>
+
+    <script>
+        function checkZodiac() {
+            const answer = document.getElementById('zodiacInput').value.toLowerCase();
+            if(answer === "aquarius") {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('mySong').play();
+                startCounter();
+            } else { alert("Salah! Ingat-ingat lagi zodiac kamu apa 😜"); }
+        }
+
+        function startMeter() {
+            const fill = document.getElementById('meter-fill');
+            const text = document.getElementById('meter-text');
+            const btn = document.getElementById('gameBtn');
+            
+            fill.style.width = "100%";
+            let count = 0;
+            const interval = setInterval(() => {
+                count++;
+                text.innerText = count + "%";
+                if(count >= 100) {
+                    clearInterval(interval);
+                    text.innerText = "1000000% (Infinite Love!) ❤️";
+                    btn.innerText = "Tuh kan, sayang banget!";
+                }
+            }, 20);
+        }
+
+        function blow() {
+            alert("Happy Birthday Yusuf! 🎂");
+            document.getElementById('cake').style.filter = "grayscale(100%) brightness(0.7)";
+        }
+
+        function generateReason() {
+            const reasons = [
+                "Kamu pendengar yang baik buat aku.",
+                "Suara kamu itu penenang paling ampuh.",
+                "Makasih udah mau berjuang bareng aku.",
+                "Kamu adalah alasan aku selalu semangat.",
+                "Sifat sabar kamu ngadepin aku.",
+                "Karena kamu adalah Muhammad Yusuf Hafizh."
+            ];
+            const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+            document.getElementById('loveReason').innerText = `"${randomReason}"`;
+        }
+
+        function showLetter() {
+            alert("Untuk Yusuf Hafizh (favboys),\n\nSelamat ulang tahun! Makasih ya sudah hadir di hidup aku. Meskipun kita virtual, rasa sayang aku beneran nyata. Tetap jadi Yusuf yang baik ya. I love you so much! ❤️");
+        }
+
+        function startCounter() {
+            const startDate = new Date(2023, 0, 1); // GANTI TANGGAL JADIAN DI SINI
+            setInterval(() => {
+                const now = new Date();
+                const diff = now - startDate;
+                document.getElementById('days').innerText = Math.floor(diff / (1000*60*60*24));
+                document.getElementById('hours').innerText = Math.floor((diff / (1000*60*60)) % 24);
+                document.getElementById('mins').innerText = Math.floor((diff / (1000*60)) % 60);
+                document.getElementById('secs').innerText = Math.floor((diff / 1000) % 60);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
